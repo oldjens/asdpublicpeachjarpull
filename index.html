@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>School Flyers</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%; width: 100%;
+    background: #000; overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .stage { position: relative; width: 100vw; height: 100vh; }
+  .slide {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0;
+    transition: opacity 0.6s ease-in-out;
+  }
+  .slide.active { opacity: 1; }
+  .slide img {
+    max-width: 100%; max-height: 100%;
+    object-fit: contain;
+    box-shadow: 0 0 60px rgba(0,0,0,0.4);
+  }
+  .empty {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    color: #888; font-size: 2vw;
+  }
+  .footer {
+    position: absolute; bottom: 1.5vh; right: 2vw;
+    color: rgba(255,255,255,0.35);
+    font-size: 0.9vw;
+  }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+<div class="slide"><img src="flyers/soccer.jpg" alt="Spring Soccer Sign-Up"></div>
+<div class="slide"><img src="flyers/art.jpg" alt="Art Camp Registration"></div>
+<div class="slide"><img src="flyers/pta.jpg" alt="PTA Meeting"></div>
+
+</div>
+<div class="footer">3 flyers &middot; Updated May 18, 7:30 AM EDT</div>
+<script>
+  (function() {
+    const slides = document.querySelectorAll('.slide');
+    if (slides.length <= 1) return;
+    let i = 0;
+    slides[0].classList.add('active');
+    setInterval(() => {
+      slides[i].classList.remove('active');
+      i = (i + 1) % slides.length;
+      slides[i].classList.add('active');
+    }, 8000);
+
+    // Re-fetch this page once an hour so new flyers show up automatically.
+    setTimeout(() => location.reload(), 60 * 60 * 1000);
+  })();
+</script>
+</body>
+</html>
